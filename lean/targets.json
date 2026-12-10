@@ -24,6 +24,30 @@
           "value": "这组公式确定每个正阶中，保持顶点标号取补后仍可作 Riordan 表示的图数。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial orders are one and two. The sum at one is empty, the shifted A113836 comparison starts at two, the parity branches start at k=1 and k=0 respectively, and degree zero is explicit.",
+        "correspondence": {
+          "conclusion": "The target asserts both initial values and all five formula paragraphs, including both parts of the second and fourth paragraphs and the equality of formal series.",
+          "correspondence": "Shifting Fin indices by one recovers the source adjacency coefficients. Natural division gives the floors, the finite sum is shifted by one index, and the generating function uses a unit inverse.",
+          "definitions": "The coefficient and vanishing conditions come from the A401493 COMMENTS definition cited by the entry. Fin n indexes labels from zero and the auxiliary A113836 sum uses an explicitly reindexed list.",
+          "hypotheses": "Each qualifying graph and its same-label complement separately admit binary series witnesses with zero constant coefficient in the second series. The arithmetic ranges follow positive sequence indexing.",
+          "reviewer": "site-review-R9aYVumyDo1JElKylAp4Ko5ZcggmCxmvAZEeMwJXjiA",
+          "scope": "The frozen parity formulas use the disclosed products consistent with DATA. Problem 3 of the contextual preprint poses the two separately located characterization questions.",
+          "source_statement": "A401496 revision 9 gives the fixed-label count in its heading, the two initial values from DATA at OFFSET 1, and five conjecture paragraphs in FORMULA."
+        },
+        "dependencies": "The frozen target imports Mathlib. The counting and auxiliary sequence coordinates come from A401496 and its named definition references, with prior solution credit at the fixed Trureturing result.",
+        "domains": "Graphs are finite simple graphs on fixed Fin n. Coefficients are binary for adjacency. Counts are natural, recurrence and difference integer, and parity and generating functions rational.",
+        "evidence": {
+          "audit_sha256": "c7b2a2dc0dd99b0e262fa7b185a69c96c97b51d8901f532b7825856b913d6e00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f70c45d205b5d1a7a437d45412d6ffa1334bb8a0c1562be7edd40b5f3a51b1ce"
+        },
+        "nonvacuity": "The two initial orders have actual qualifying graphs. The strict lower adjacency relation permits an empty edge set and at two labels its single entry admits both binary values.",
+        "preparer": "site-publication-2168ae6de808ab27ed827a0a7830ccc92cf199bc",
+        "reviewer": "site-review-R9aYVumyDo1JElKylAp4Ko5ZcggmCxmvAZEeMwJXjiA",
+        "source_sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71",
+        "target_digest": "7ec574be4d4c5212da9281701aff9ff2f2ca25515427ed38c685e141914f6fba"
+      },
       "source": {
         "authors": [
           "Arnauld Mesinga Mwafise"
@@ -34,7 +58,7 @@
         "revision": "2168ae6de808ab27ed827a0a7830ccc92cf199bc",
         "sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ec574be4d4c5212da9281701aff9ff2f2ca25515427ed38c685e141914f6fba"
     }
   }
