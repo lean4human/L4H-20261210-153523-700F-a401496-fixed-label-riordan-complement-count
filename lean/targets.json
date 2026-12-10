@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153523-700F-a401496-fixed-label-riordan-complement-count",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A simple graph on the fixed vertex labels $1,\\ldots,n$ is a labeled Riordan graph if there are $g,f\\in\\mathbb F_2[[t]]$ with $f(0)=0$ such that, for $1\\le j<i\\le n$, the adjacency entry at $(i,j)$ is $[t^{i-2}]\\bigl(g(t)f(t)^{j-1}\\bigr)$. Let $a(n)$ count the distinct graphs on these labels for which the graph and its complement on the same labels both satisfy this condition. Count each graph once, regardless of how many power-series pairs present it.\n\nLet $B(m)=\\sum_{i=0}^{m-1}2^{b_i-1}$, where $b_i=i+\\lfloor i/2\\rfloor+1$ lists the positive integers not divisible by $3$, starting at index $0$. For $m\\ge 1$, we have $B(m)=\\mathrm{A113836}(m)$.\n\nProve the following formulas from OEIS A401496, with the initial values $a(1)=1$ and $a(2)=2$.\n\n1. Two-step recurrence. For every $n\\ge 3$,\n$$a(n)=8a(n-2)-4.$$\n\n2. First difference and finite sum. For every $n\\ge 1$,\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$\n\n3. Relation to A113836. For every $n\\ge 2$,\n$$a(n)=B(n-1)+1.$$\n\n4. Even and odd indices.\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$\n\n5. Ordinary generating function.\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-2x)(1+3x)}{(1-x)(1-8x^2)}.$$",
+          "title": "Mwafise’s counting conjectures for Riordan graphs with fixed-label Riordan complements",
+          "value": "The formulas determine at every positive order how many Riordan graphs still admit a Riordan representation after taking the complement with the labels fixed."
+        },
+        "zh": {
+          "statement": "在固定顶点标号 $1,\\ldots,n$ 上，若一个简单图存在 $g,f\\in\\mathbb F_2[[t]]$，满足 $f(0)=0$，且对 $1\\le j<i\\le n$，其邻接矩阵的 $(i,j)$ 项为 $[t^{i-2}]\\bigl(g(t)f(t)^{j-1}\\bigr)$，则称它为标号 Riordan 图。设 $a(n)$ 为原图及保持同一顶点标号的补图都满足这一条件的图数。每个图只计一次，即使它有多种幂级数表示。\n\n令 $B(m)=\\sum_{i=0}^{m-1}2^{b_i-1}$，其中 $b_i=i+\\lfloor i/2\\rfloor+1$ 按递增顺序列出不能被 $3$ 整除的正整数，下标从 $0$ 开始。因此对 $m\\ge 1$，有 $B(m)=\\mathrm{A113836}(m)$。\n\n证明 OEIS A401496 的下列公式，初值为 $a(1)=1$ 和 $a(2)=2$。\n\n1. 两步递推。对每个 $n\\ge 3$，\n$$a(n)=8a(n-2)-4.$$\n\n2. 一阶差分与有限和。对每个 $n\\ge 1$，\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$\n\n3. 与 A113836 的关系。对每个 $n\\ge 2$，\n$$a(n)=B(n-1)+1.$$\n\n4. 偶数与奇数下标公式。\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$\n\n5. 普通生成函数。\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-2x)(1+3x)}{(1-x)(1-8x^2)}.$$",
+          "title": "Mwafise 关于补图仍为同标号 Riordan 图的计数猜想",
+          "value": "这组公式确定每个正阶中，保持顶点标号取补后仍可作 Riordan 表示的图数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arnauld Mesinga Mwafise"
+        ],
+        "locator": "A401496, rev. 9, FORMULA, paragraphs 1–5, from “Conjecture: a(n) = 8*a(n-2) - 4 for n >= 3.” through the paragraph beginning “Conjecture: G.f.” Initial values are the first two DATA terms at OFFSET 1.",
+        "path": "README.md",
+        "prior_credit": "Arnauld Mesinga Mwafise posed the five formula conjectures in OEIS A401496. The later Trureturing theorem LabeledComplementCount.result proves the full conjunction for the fixed-label graph count under the disclosed product interpretation of the parity formulas.",
+        "revision": "2168ae6de808ab27ed827a0a7830ccc92cf199bc",
+        "sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71"
+      },
+      "state": "preparing",
+      "target_digest": "7ec574be4d4c5212da9281701aff9ff2f2ca25515427ed38c685e141914f6fba"
+    }
+  }
 }
