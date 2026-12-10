@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A simple graph on the fixed vertex labels $1,\\ldots,n$ is a labeled Riordan graph if there are $g,f\\in\\mathbb F_2[[t]]$ with $f(0)=0$ such that, for $1\\le j<i\\le n$, the adjacency entry at $(i,j)$ is $[t^{i-2}]\\bigl(g(t)f(t)^{j-1}\\bigr)$.",
+      "id": "riordan-representation",
+      "lean_fragment": "noncomputable def A401496.riordanGraph (n : ℕ) (g f : (PowerSeries (ZMod 2))) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel fun i j =>\n    j.val < i.val ∧ PowerSeries.coeff (i.val - 1) (g * f ^ j.val) = 1\n\ndef A401496.IsLabeledRiordan {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ g f : (PowerSeries (ZMod 2)), PowerSeries.constantCoeff f = 0 ∧ G = A401496.riordanGraph n g f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the distinct graphs on these labels for which the graph and its complement on the same labels both satisfy this condition. Count each graph once, regardless of how many power-series pairs present it.",
+      "id": "fixed-label-graph-count",
+      "lean_fragment": "def A401496.ComplementCompatible (n : ℕ) :=\n  {G : SimpleGraph (Fin n) // A401496.IsLabeledRiordan G ∧ A401496.IsLabeledRiordan Gᶜ}\n\nnoncomputable def A401496.a (n : ℕ) : ℕ := Nat.card (A401496.ComplementCompatible n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B(m)=\\sum_{i=0}^{m-1}2^{b_i-1}$, where $b_i=i+\\lfloor i/2\\rfloor+1$ lists the positive integers not divisible by $3$, starting at index $0$. For $m\\ge 1$, we have $B(m)=\\mathrm{A113836}(m)$.",
+      "id": "a113836-definition",
+      "lean_fragment": "def A401496.a001651 (i : ℕ) : ℕ := i + i / 2 + 1\n\ndef A401496.a113836 (m : ℕ) : ℕ :=\n  ∑ i ∈ Finset.range m, 2 ^ (A401496.a001651 i - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following formulas from OEIS A401496, with the initial values $a(1)=1$ and $a(2)=2$.",
+      "id": "initial-values",
+      "lean_fragment": "  A401496.a 1 = 1 ∧ A401496.a 2 = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Two-step recurrence. For every $n\\ge 3$,\n$$a(n)=8a(n-2)-4.$$",
+      "id": "two-step-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n → (A401496.a n : ℤ) = 8 * (A401496.a (n - 2) : ℤ) - 4) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. First difference and finite sum. For every $n\\ge 1$,\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$",
+      "id": "first-difference",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n →\n    (A401496.a (n + 1) : ℤ) - (A401496.a n : ℤ) = (2 : ℤ) ^ (3 * (n - 1) / 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. First difference and finite sum. For every $n\\ge 1$,\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$",
+      "id": "finite-sum",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n →\n    A401496.a n = 1 + ∑ k ∈ Finset.range (n - 1), 2 ^ (3 * k / 2)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Relation to A113836. For every $n\\ge 2$,\n$$a(n)=B(n-1)+1.$$",
+      "id": "a113836-shift",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → A401496.a n = A401496.a113836 (n - 1) + 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. Even and odd indices.\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$",
+      "id": "even-index",
+      "lean_fragment": "  (∀ k : ℕ, 1 ≤ k →\n    (A401496.a (2 * k) : ℚ) = (10 * (8 : ℚ) ^ (k - 1) + 4) / 7) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4. Even and odd indices.\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$",
+      "id": "odd-index",
+      "lean_fragment": "  (∀ k : ℕ, (A401496.a (2 * k + 1) : ℚ) = (3 * (8 : ℚ) ^ k + 4) / 7) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating-function identity is in $\\mathbb Q[[x]]$ with zero constant term.",
+      "id": "generating-function-series",
+      "lean_fragment": "noncomputable def A401496.ogf : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (A401496.a n : ℚ)\n\nnoncomputable def A401496.conjecturedOGF : PowerSeries ℚ :=\n  let X : PowerSeries ℚ := PowerSeries.X\n  X * (1 - 2 * X) * (1 + 3 * X) *\n    PowerSeries.invOfUnit ((1 - X) * (1 - 8 * X ^ 2)) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5. Ordinary generating function.\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-2x)(1+3x)}{(1-x)(1-8x^2)}.$$",
+      "id": "generating-function-identity",
+      "lean_fragment": "  A401496.ogf = A401496.conjecturedOGF",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2168ae6de808ab27ed827a0a7830ccc92cf199bc",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition combines the initial values, the integer recurrence and difference, the finite sum and the A113836 shift, the rational parity formulas, and the rational formal generating function.",
+      "credit": "Arnauld Mesinga Mwafise posed the conjectures in OEIS A401496. The fixed Trureturing declaration LabeledComplementCount.result proves the conjunction using the disclosed product reading of the parity formulas.",
+      "motivation": "The five identities determine the number of Riordan graphs that still admit a Riordan representation after complementation on the same labels at every positive order.",
+      "statement": "A simple graph on the fixed vertex labels $1,\\ldots,n$ is a labeled Riordan graph if there are $g,f\\in\\mathbb F_2[[t]]$ with $f(0)=0$ such that, for $1\\le j<i\\le n$, the adjacency entry at $(i,j)$ is $[t^{i-2}]\\bigl(g(t)f(t)^{j-1}\\bigr)$. Let $a(n)$ count the distinct graphs on these labels for which the graph and its complement on the same labels both satisfy this condition. Count each graph once, regardless of how many power-series pairs present it.\n\nLet $B(m)=\\sum_{i=0}^{m-1}2^{b_i-1}$, where $b_i=i+\\lfloor i/2\\rfloor+1$ lists the positive integers not divisible by $3$, starting at index $0$. For $m\\ge 1$, we have $B(m)=\\mathrm{A113836}(m)$.\n\nProve the following formulas from OEIS A401496, with the initial values $a(1)=1$ and $a(2)=2$.\n\n1. Two-step recurrence. For every $n\\ge 3$,\n$$a(n)=8a(n-2)-4.$$\n\n2. First difference and finite sum. For every $n\\ge 1$,\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$\n\n3. Relation to A113836. For every $n\\ge 2$,\n$$a(n)=B(n-1)+1.$$\n\n4. Even and odd indices.\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$\n\n5. Ordinary generating function.\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-2x)(1+3x)}{(1-x)(1-8x^2)}.$$",
+      "title": "Mwafise’s counting conjectures for Riordan graphs with fixed-label Riordan complements"
+    },
+    "zh": {
+      "contribution": "冻结命题纳入两个初值、整数递推与差分、有限和与 A113836 移位、奇偶下标的有理数公式和有理形式幂级数中的生成函数等式。",
+      "credit": "Arnauld Mesinga Mwafise 在 OEIS A401496 中提出猜想。Trureturing 的固定声明 LabeledComplementCount.result 按所披露的乘积读法证明整个合取。",
+      "motivation": "这组恒等式给出每个正阶下，保持顶点标号取补后仍可作 Riordan 表示的图数。",
+      "statement": "在固定顶点标号 $1,\\ldots,n$ 上，若一个简单图存在 $g,f\\in\\mathbb F_2[[t]]$，满足 $f(0)=0$，且对 $1\\le j<i\\le n$，其邻接矩阵的 $(i,j)$ 项为 $[t^{i-2}]\\bigl(g(t)f(t)^{j-1}\\bigr)$，则称它为标号 Riordan 图。设 $a(n)$ 为原图及保持同一顶点标号的补图都满足这一条件的图数。每个图只计一次，即使它有多种幂级数表示。\n\n令 $B(m)=\\sum_{i=0}^{m-1}2^{b_i-1}$，其中 $b_i=i+\\lfloor i/2\\rfloor+1$ 按递增顺序列出不能被 $3$ 整除的正整数，下标从 $0$ 开始。因此对 $m\\ge 1$，有 $B(m)=\\mathrm{A113836}(m)$。\n\n证明 OEIS A401496 的下列公式，初值为 $a(1)=1$ 和 $a(2)=2$。\n\n1. 两步递推。对每个 $n\\ge 3$，\n$$a(n)=8a(n-2)-4.$$\n\n2. 一阶差分与有限和。对每个 $n\\ge 1$，\n$$a(n+1)-a(n)=2^{\\lfloor 3(n-1)/2\\rfloor},\\qquad a(n)=1+\\sum_{k=1}^{n-1}2^{\\lfloor 3(k-1)/2\\rfloor}.$$\n\n3. 与 A113836 的关系。对每个 $n\\ge 2$，\n$$a(n)=B(n-1)+1.$$\n\n4. 偶数与奇数下标公式。\n$$a(2k)=\\frac{10\\cdot 8^{k-1}+4}{7}\\quad(k\\ge 1),\\qquad a(2k+1)=\\frac{3\\cdot 8^k+4}{7}\\quad(k\\ge 0).$$\n\n5. 普通生成函数。\n$$\\sum_{n\\ge 1} a(n)x^n=\\frac{x(1-2x)(1+3x)}{(1-x)(1-8x^2)}.$$",
+      "title": "Mwafise 关于补图仍为同标号 Riordan 图的计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153523-700F-a401496-fixed-label-riordan-complement-count",
+  "review_scope": {
+    "boundary_cases": "The initial orders are one and two. The sum at one is empty, the shifted A113836 comparison starts at two, the parity branches start at k=1 and k=0 respectively, and degree zero is explicit.",
+    "correspondence": {
+      "conclusion": "The target asserts both initial values and all five formula paragraphs, including both parts of the second and fourth paragraphs and the equality of formal series.",
+      "correspondence": "Shifting Fin indices by one recovers the source adjacency coefficients. Natural division gives the floors, the finite sum is shifted by one index, and the generating function uses a unit inverse.",
+      "definitions": "The coefficient and vanishing conditions come from the A401493 COMMENTS definition cited by the entry. Fin n indexes labels from zero and the auxiliary A113836 sum uses an explicitly reindexed list.",
+      "hypotheses": "Each qualifying graph and its same-label complement separately admit binary series witnesses with zero constant coefficient in the second series. The arithmetic ranges follow positive sequence indexing.",
+      "reviewer": "site-review-R9aYVumyDo1JElKylAp4Ko5ZcggmCxmvAZEeMwJXjiA",
+      "scope": "The frozen parity formulas use the disclosed products consistent with DATA. Problem 3 of the contextual preprint poses the two separately located characterization questions.",
+      "source_statement": "A401496 revision 9 gives the fixed-label count in its heading, the two initial values from DATA at OFFSET 1, and five conjecture paragraphs in FORMULA."
+    },
+    "dependencies": "The frozen target imports Mathlib. The counting and auxiliary sequence coordinates come from A401496 and its named definition references, with prior solution credit at the fixed Trureturing result.",
+    "domains": "Graphs are finite simple graphs on fixed Fin n. Coefficients are binary for adjacency. Counts are natural, recurrence and difference integer, and parity and generating functions rational.",
+    "nonvacuity": "The two initial orders have actual qualifying graphs. The strict lower adjacency relation permits an empty edge set and at two labels its single entry admits both binary values.",
+    "preparer": "site-publication-2168ae6de808ab27ed827a0a7830ccc92cf199bc",
+    "reviewer": "site-review-R9aYVumyDo1JElKylAp4Ko5ZcggmCxmvAZEeMwJXjiA",
+    "source_sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71",
+    "target_digest": "7ec574be4d4c5212da9281701aff9ff2f2ca25515427ed38c685e141914f6fba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arnauld Mesinga Mwafise"
+    ],
+    "locator": "A401496, rev. 9, FORMULA, paragraphs 1–5, from “Conjecture: a(n) = 8*a(n-2) - 4 for n >= 3.” through the paragraph beginning “Conjecture: G.f.” Initial values are the first two DATA terms at OFFSET 1.",
+    "path": "README.md",
+    "prior_credit": "Arnauld Mesinga Mwafise posed the five formula conjectures in OEIS A401496. The later Trureturing theorem LabeledComplementCount.result proves the full conjunction for the fixed-label graph count under the disclosed product interpretation of the parity formulas.",
+    "revision": "2168ae6de808ab27ed827a0a7830ccc92cf199bc",
+    "sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71"
+  },
+  "source_digest": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71",
+  "sources": {
+    "README.md": {
+      "sha256": "7e6e6649c3ce3b5a80c4fb5acf0df775d66f37ab0d3135de301a2deeb5167f71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def A401496.riordanGraph (n : ℕ) (g f : (PowerSeries (ZMod 2))) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel fun i j =>\n    j.val < i.val ∧ PowerSeries.coeff (i.val - 1) (g * f ^ j.val) = 1\n\ndef A401496.IsLabeledRiordan {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ g f : (PowerSeries (ZMod 2)), PowerSeries.constantCoeff f = 0 ∧ G = A401496.riordanGraph n g f\n\ndef A401496.ComplementCompatible (n : ℕ) :=\n  {G : SimpleGraph (Fin n) // A401496.IsLabeledRiordan G ∧ A401496.IsLabeledRiordan Gᶜ}\n\nnoncomputable def A401496.a (n : ℕ) : ℕ := Nat.card (A401496.ComplementCompatible n)\n\ndef A401496.a001651 (i : ℕ) : ℕ := i + i / 2 + 1\n\ndef A401496.a113836 (m : ℕ) : ℕ :=\n  ∑ i ∈ Finset.range m, 2 ^ (A401496.a001651 i - 1)\n\nnoncomputable def A401496.ogf : PowerSeries ℚ :=\n  PowerSeries.mk fun n => if n = 0 then 0 else (A401496.a n : ℚ)\n\nnoncomputable def A401496.conjecturedOGF : PowerSeries ℚ :=\n  let X : PowerSeries ℚ := PowerSeries.X\n  X * (1 - 2 * X) * (1 + 3 * X) *\n    PowerSeries.invOfUnit ((1 - X) * (1 - 8 * X ^ 2)) 1\n\ndef wishpool_target_prop : Prop :=\n  A401496.a 1 = 1 ∧ A401496.a 2 = 2 ∧\n  (∀ n : ℕ, 3 ≤ n → (A401496.a n : ℤ) = 8 * (A401496.a (n - 2) : ℤ) - 4) ∧\n  (∀ n : ℕ, 1 ≤ n →\n    (A401496.a (n + 1) : ℤ) - (A401496.a n : ℤ) = (2 : ℤ) ^ (3 * (n - 1) / 2)) ∧\n  (∀ n : ℕ, 1 ≤ n →\n    A401496.a n = 1 + ∑ k ∈ Finset.range (n - 1), 2 ^ (3 * k / 2)) ∧\n  (∀ n : ℕ, 2 ≤ n → A401496.a n = A401496.a113836 (n - 1) + 1) ∧\n  (∀ k : ℕ, 1 ≤ k →\n    (A401496.a (2 * k) : ℚ) = (10 * (8 : ℚ) ^ (k - 1) + 4) / 7) ∧\n  (∀ k : ℕ, (A401496.a (2 * k + 1) : ℚ) = (3 * (8 : ℚ) ^ k + 4) / 7) ∧\n  A401496.ogf = A401496.conjecturedOGF\n",
+    "state": "preparing",
+    "target_digest": "7ec574be4d4c5212da9281701aff9ff2f2ca25515427ed38c685e141914f6fba"
+  },
+  "target_id": "proposition"
+}
